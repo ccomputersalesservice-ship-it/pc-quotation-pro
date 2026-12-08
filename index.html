@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PC Quotation">
+<title>C COMPUTER - PC Quotation Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loading" class="center-screen"><div class="spinner"></div></div>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="center-screen hidden">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="login-logo" data-logo="lg"></div>
+    <h1>PC Quotation Pro</h1>
+    <p class="sub">Custom PC Configuration &amp; Quotation System</p>
+    <label>Email</label>
+    <input id="loginEmail" type="email" required autocomplete="username" placeholder="tamaro@email.com">
+    <label>Password</label>
+    <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Password">
+    <div id="loginMsg" class="msg"></div>
+    <button class="btn primary big" id="loginBtn" type="submit">LOGIN</button>
+  </form>
+</div>
+
+<!-- APP -->
+<div id="appScreen" class="hidden">
+  <aside class="sidebar">
+    <div class="side-logo" data-logo="md"></div>
+    <nav id="navList"></nav>
+    <div class="shop-card">
+      <div class="shop-name">C COMPUTER</div>
+      <div class="shop-sub">The Computer House</div>
+      <div class="shop-sub">📍 Surat, Katargam, Gujarat</div>
+      <div class="shop-sub">📞 +91 81600 88439</div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div class="top-logo-m" data-logo="sm"></div>
+      <div class="top-title"><b id="pageTitle">PC Quotation Pro</b><small id="pageSub">Custom PC Configuration &amp; Quotation System</small></div>
+      <div class="top-search"><span>🔍</span><input id="globalSearch" placeholder="Search product, model, brand..."></div>
+      <div class="user-chip">
+        <div class="avatar" id="avatar">U</div>
+        <div class="u-text"><b id="userName"></b><small id="userRole"></small></div>
+        <button class="btn ghost sm" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+    <main id="main"></main>
+  </div>
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<div id="modalBg" class="modal-bg hidden"><div class="modal" id="modal"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
