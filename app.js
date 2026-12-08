@@ -67,9 +67,11 @@ $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = $('loginBtn'), msg = $('loginMsg');
   msg.textContent = ''; btn.disabled = true; btn.textContent = 'Please wait...';
-  const { error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginPass').value });
+  const uname = $('loginEmail').value.trim().toLowerCase();
+  const loginId = uname.includes('@') ? uname : uname + '@ccomputer.app';   // Username thi login: andar thi email banavi daiye
+  const { error } = await sb.auth.signInWithPassword({ email: loginId, password: $('loginPass').value });
   btn.disabled = false; btn.textContent = 'LOGIN';
-  if (error) { msg.textContent = 'Email athva password khotu che.'; return; }
+  if (error) { msg.textContent = 'Username athva password khotu che.'; return; }
   await enterApp();
 });
 
@@ -366,15 +368,15 @@ async function renderUsers() {
   if (error) { $('usersBox').textContent = 'Load na thayu: ' + error.message; return; }
   $('usersBox').innerHTML = `
     <div class="tablewrap" style="border:0"><table>
-      <tr><th>Naam</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>
+      <tr><th>Naam</th><th>Username</th><th>Role</th><th>Status</th><th></th></tr>
       ${data.map(u => `<tr>
         <td><input class="un" data-id="${u.id}" value="${esc(u.full_name)}" style="min-width:130px"></td>
-        <td>${esc(u.email)}</td>
+        <td>${esc((u.email || '').replace('@ccomputer.app',''))}</td>
         <td>${u.id === me.id ? 'Owner (tame)' : `<select class="ur" data-id="${u.id}"><option value="staff" ${u.role==='staff'?'selected':''}>Staff</option><option value="owner" ${u.role==='owner'?'selected':''}>Owner</option></select>`}</td>
         <td>${u.id === me.id ? 'Active' : `<select class="ua" data-id="${u.id}"><option value="1" ${u.is_active?'selected':''}>Active</option><option value="0" ${!u.is_active?'selected':''}>Band</option></select>`}</td>
         <td><button class="btn sm primary us" data-id="${u.id}">Save</button></td></tr>`).join('')}
     </table></div>
-    <p class="note">Navo staff user banavava: Supabase &gt; Authentication &gt; Users &gt; Add user. Te pehli vaar login kare etle ahi dekhashe.</p>`;
+    <p class="note">Navo staff user banavava: Supabase &gt; Authentication &gt; Users &gt; Add user. Email ma <b>username@ccomputer.app</b> lakho (jem ke staff1@ccomputer.app). Staff login ma fakt <b>staff1</b> lakhse.</p>`;
   document.querySelectorAll('.us').forEach(b => b.onclick = async () => {
     const id = b.dataset.id;
     const upd = { full_name: document.querySelector(`.un[data-id="${id}"]`).value.trim() };
